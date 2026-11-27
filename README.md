@@ -21,9 +21,9 @@ Open the app once while online to install its service worker and cache the app s
 ## Routes, roles, and storage
 
 - `/` is the user gallery. Users can browse, search, filter, save favorites, and download artwork; they have no add, edit, or delete controls.
-- `/admin` is the separate gallery management page. Admins can add, edit, and remove artwork.
+- `/admin` is the separate gallery management page, protected by server-side HTTP Basic Authentication.
 - Gallery data is browser-local; it does not sync across devices and can be cleared by clearing site data.
 
-The admin route is separated in the UI, but this offline, browser-local demo does not authenticate administrators. Anyone who can access `/admin` can use its management controls. Add server-side authentication and authorization before using it as a public production admin system.
+Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in an untracked `.env.local` file for local development, or configure them as environment variables on your hosting provider. `.env.example` shows the required variable names; never commit real credentials. Use a strong password and HTTPS when deploying publicly. The service worker does not cache `/admin`, so an administrator must be online to open or reopen that route; an already-open admin page can still save its local changes on-device.
 
 Use the download icon on an artwork card to save its image to your device.

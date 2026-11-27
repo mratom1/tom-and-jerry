@@ -22,7 +22,7 @@ const ARTWORK = [
   "photo_2026-11-27_23-13-44.jpg",
   "photo_2026-11-27_23-13-46.jpg",
 ];
-const APP_SHELL = ["/", "/admin", "/manifest.json", "/icon.svg", ...ARTWORK.map((image) => `/images/${image}`)];
+const APP_SHELL = ["/", "/manifest.json", "/icon.svg", ...ARTWORK.map((image) => `/images/${image}`)];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
@@ -44,6 +44,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
+    if (url.pathname.startsWith("/admin")) return;
     event.respondWith(
       fetch(request)
         .then(async (response) => {
