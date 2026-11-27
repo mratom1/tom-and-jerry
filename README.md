@@ -1,6 +1,6 @@
 # Dreamy Gallery
 
-A responsive Next.js gallery built around the artwork in `public/images`. Gallery items and favorites are stored in the browser, so CRUD changes stay on the current device and do not need a database or internet connection.
+A responsive Next.js gallery built around the artwork in `public/images`. Each starter artwork has its own Burmese story, revealed in an animated story reader with favorite and download actions. Gallery items, stories, and favorites are stored in the browser, so CRUD changes stay on the current device and do not need a database or internet connection.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Open the app once while online to install its service worker and cache the app s
 ## Routes, roles, and storage
 
 - `/` is the user gallery. Users can browse, search, filter, save favorites, and download artwork; they have no add, edit, or delete controls.
-- `/admin` is the separate gallery management page, protected by server-side HTTP Basic Authentication.
+- `/admin` is the separate gallery management page, protected by server-side HTTP Basic Authentication. Admins can add a unique Burmese story when uploading artwork and edit it later.
 - Gallery data is browser-local; it does not sync across devices and can be cleared by clearing site data.
 
 Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in an untracked `.env.local` file for local development, or configure them as environment variables on your hosting provider. `.env.example` shows the required variable names; never commit real credentials. Use a strong password and HTTPS when deploying publicly. The service worker does not cache `/admin`, so an administrator must be online to open or reopen that route; an already-open admin page can still save its local changes on-device.
