@@ -1,12 +1,19 @@
+
 {
   "name": "Dreamy Gallery",
   "short_name": "Dreamy",
   "description": "A little offline home for your favorite dreamlike artwork.",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#faf7f8",
   "theme_color": "#faf7f8",
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
