@@ -1,9 +1,6 @@
 
-const CACHE_NAME = "dreamy-gallery-v4";
-
-const BASE_PATH = self.location.pathname.includes("/tom-and-jerry/")
-  ? "/tom-and-jerry"
-  : "";
+const CACHE_NAME = "dreamy-gallery-v5";
+const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 
 const ARTWORK = [
   "photo_2026-11-27_23-12-46.jpg",
@@ -91,6 +88,7 @@ self.addEventListener("fetch", (event) => {
     [
       `${BASE_PATH}/manifest.json`,
       `${BASE_PATH}/icon.svg`,
+      `${BASE_PATH}/favicon.ico`,
     ].includes(path);
 
   if (isStaticAsset) {
