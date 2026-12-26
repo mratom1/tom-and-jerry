@@ -25,6 +25,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/paths";
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 type Role = "admin" | "user";
@@ -131,7 +132,9 @@ export default function GalleryApp({ role }: { role: Role }) {
 
   useEffect(() => {
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
+      navigator.serviceWorker.register(withBasePath("/sw.js"), {
+        scope: withBasePath("/"),
+      }).catch(() => {
         setNotice("Offline mode couldn't be enabled. Your browser may block service workers.");
       });
     }
@@ -231,7 +234,7 @@ export default function GalleryApp({ role }: { role: Role }) {
           <div className="hero-notes"><span><Sparkles size={14} /> {items.length} little stories</span><i /><span><Heart size={14} /> {favorites.length} saved favorites</span></div>
         </div>
         <div className="hero-feature">
-          <Image src="/images/photo_2026-11-27_23-13-41.jpg" alt="A magical floating garden among the clouds" fill priority sizes="(max-width: 700px) 100vw, 430px" />
+          <Image src={withBasePath("/images/photo_2026-11-27_23-13-41.jpg")} alt="A magical floating garden among the clouds" fill priority sizes="(max-width: 700px) 100vw, 430px" />
           <div className="hero-image-overlay" />
           <span className="feature-star"><Star size={15} fill="currentColor" /></span>
           <div className="feature-label"><span>✦ &nbsp; A FAVORITE LITTLE WORLD</span><strong>Somewhere over the clouds</strong></div>
@@ -268,10 +271,10 @@ export default function GalleryApp({ role }: { role: Role }) {
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item, index) => <motion.article className="art-card" key={item.id} variants={cardMotion} initial="hidden" animate="show" exit={{ opacity: 0, scale: 0.94 }} layout transition={{ duration: 0.35, delay: Math.min(index * 0.035, 0.28) }}>
               <div className="art-image-wrap">
-                <Image src={item.image} alt={item.title} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" className="art-image" unoptimized />
+                <Image src={withBasePath(item.image)} alt={item.title} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" className="art-image" unoptimized />
                 <span className="art-category">{item.category}</span>
                 <button className={favorites.includes(item.id) ? "favorite-button is-favorite" : "favorite-button"} aria-label={favorites.includes(item.id) ? "Remove from favorites" : "Add to favorites"} onClick={() => toggleFavorite(item.id)}><Heart size={16} fill={favorites.includes(item.id) ? "currentColor" : "none"} /></button>
-                <a className="download-button" href={item.image} download={`${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`} aria-label={`Download ${item.title}`} title="Download photo"><Download size={15} /></a>
+                <a className="download-button" href={withBasePath(item.image)} download={`${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`} aria-label={`Download ${item.title}`} title="Download photo"><Download size={15} /></a>
                 {role === "admin" && <div className="card-admin-actions"><button onClick={() => openEdit(item)} aria-label={`Edit ${item.title}`}><MoreHorizontal size={17} /></button><button onClick={() => deleteItem(item)} aria-label={`Delete ${item.title}`}><Trash2 size={15} /></button></div>}
               </div>
               <div className="art-caption"><div><h3>{item.title}</h3><p>{item.description}</p></div><button className="caption-arrow" onClick={() => setReading(item)} aria-label={`Read the story: ${item.title}`}><ArrowRight size={16} /></button></div>
@@ -437,7 +440,7 @@ function StoryReader({
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Image src={item.image} alt={item.title} fill priority sizes="(max-width: 760px) 100vw, 48vw" unoptimized />
+          <Image src={withBasePath(item.image)} alt={item.title} fill priority sizes="(max-width: 760px) 100vw, 48vw" unoptimized />
           <div className="story-art-shade" />
           <motion.span className="story-art-sparkle sparkle-a" animate={{ opacity: [0.45, 1, 0.45], scale: [0.85, 1.15, 0.85], rotate: [0, 15, 0] }} transition={{ duration: 3.5, repeat: Infinity }}><Sparkles size={20} /></motion.span>
           <motion.span className="story-art-sparkle sparkle-b" animate={{ opacity: [0.3, 0.9, 0.3], y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, delay: 0.8 }}><Star size={15} fill="currentColor" /></motion.span>
@@ -456,7 +459,7 @@ function StoryReader({
           <motion.p className="story-text" lang="my" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.65 }}>{item.story || "ဒီပုံပြင်လေးကို မကြာခင် ထည့်သွင်းပေးပါမယ်။"}</motion.p>
           <motion.div className="story-actions" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.68, duration: 0.45 }}>
             <button className={isFavorite ? "story-action favorite-active" : "story-action"} onClick={onToggleFavorite}><Heart size={17} fill={isFavorite ? "currentColor" : "none"} /> {isFavorite ? "အကြိုက်ဆုံးထဲ ထည့်ထားသည်" : "အကြိုက်ဆုံးထဲ ထည့်မယ်"}</button>
-            <a className="story-action story-download" href={item.image} download={`${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`}><Download size={17} /> ပုံကို ဒေါင်းလုဒ်လုပ်မယ်</a>
+            <a className="story-action story-download" href={withBasePath(item.image)} download={`${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`}><Download size={17} /> ပုံကို ဒေါင်းလုဒ်လုပ်မယ်</a>
           </motion.div>
           <motion.div className="story-footnote" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }}><span>✦</span> ပုံပြင်တိုင်းမှာ ကိုယ်ပိုင်မှော်တစ်ခုစီ ရှိတယ် <span>✦</span></motion.div>
         </div>

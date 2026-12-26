@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
+    "build:pages": "cross-env GITHUB_PAGES=true next build --webpack",
+    "deploy:pages": "npm run build:pages && gh-pages -d out",
     "start": "next start",
     "lint": "eslint ."
   },
@@ -19,8 +21,10 @@
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "cross-env": "^10.1.0",
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.4.6",
+    "gh-pages": "^6.3.0",
     "typescript": "^5.9.3"
   }
 }
